@@ -1,10 +1,16 @@
 name: ATLAS - Daily market close at 17:00
 on:
   schedule:
-    # 09:37, 10:07, 10:37 UTC = 17:37, 18:07, 18:37 Ulaanbaatar, trading weekdays
-    # Multiple checks mitigate delayed market data publication and skipped GitHub schedule windows
-    - cron: '37 9 * * 1-5'
-    - cron: '7,37 10 * * 1-5'
+    # GitHub scheduled runs may be heavily delayed or even omitted.
+    # Repeated checks (UTC) catch late quote publication and missed jobs.
+    # 17:17, 17:47, 18:17, 18:47 Ulaanbaatar on Monday-Friday
+    - cron: '17,47 9,10 * * 1-5'
+    # 19:17 and 20:17 Ulaanbaatar on Monday-Friday
+    - cron: '17 11,12 * * 1-5'
+    # Next morning 07:17 Ulaanbaatar after the previous UTC weekday
+    - cron: '17 23 * * 1-5'
+    # Next morning 08:17 and 09:17 Ulaanbaatar Tuesday-Saturday
+    - cron: '17 0,1 * * 2-6'
   workflow_dispatch:
   push:
     paths:
